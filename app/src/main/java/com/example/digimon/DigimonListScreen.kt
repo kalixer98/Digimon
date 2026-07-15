@@ -37,12 +37,13 @@ fun DigimonListScreen(
     viewModel: DigimonListViewModel = viewModel()
 ) {
     val state by viewModel.state.collectAsState()
-    val events by viewModel.events.collectAsState(initial = null)
+    val navigationEvent by viewModel.navigationEvent.collectAsState()
 
-    LaunchedEffect(events) {
-        when (events) {
+    LaunchedEffect(navigationEvent) {
+        when (navigationEvent) {
             is DigimonListEvent.NavigateToDetails -> {
-                val digimon = (events as DigimonListEvent.NavigateToDetails).digimon
+                val digimon = (navigationEvent as DigimonListEvent.NavigateToDetails).digimon
+                viewModel.clearNavigationEvent()
                 navController.navigate(Route.Details(digimon.name))
             }
             null -> {}

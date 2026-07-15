@@ -18,8 +18,8 @@ class DigimonListViewModel(
     private val _state = MutableStateFlow(ListState())
     val state: StateFlow<ListState> = _state.asStateFlow()
 
-    private val _events = MutableSharedFlow<DigimonListEvent>()
-    val events: SharedFlow<DigimonListEvent> = _events.asSharedFlow()
+    private val _navigationEvent = MutableStateFlow<DigimonListEvent?>(null)
+    val navigationEvent: StateFlow<DigimonListEvent?> = _navigationEvent.asStateFlow()
 
     init {
         loadDigimons()
@@ -29,8 +29,11 @@ class DigimonListViewModel(
         when (event) {
             is ListEvent.LoadDigimons -> loadDigimons()
             is ListEvent.Retry -> loadDigimons()
-            is ListEvent.OnDigimonClick -> _events.tryEmit(DigimonListEvent.NavigateToDetails(event.digimon))
+            is ListEvent.OnDigimonClick -> _navigationEvent.value = DigimonListEvent.NavigateToDetails(event.digimon)
         }
+    }
+    fun clearNavigationEvent() {
+        _navigationEvent.value = null
     }
 
     private fun loadDigimons() {
