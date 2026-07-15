@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
+import com.example.digimon.navigation.Route
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -42,7 +43,7 @@ fun DigimonListScreen(
         when (events) {
             is DigimonListEvent.NavigateToDetails -> {
                 val digimon = (events as DigimonListEvent.NavigateToDetails).digimon
-
+                navController.navigate(Route.Details(digimon.name))
             }
             null -> {}
         }
